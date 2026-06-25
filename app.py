@@ -31,6 +31,16 @@ login_manager.login_view = "login"
 @login_manager.user_loader
 def load_user(user_id):
     return User.query.get(int(user_id))
+import os
+import urllib.request
+
+if not os.path.exists("data/book.pdf"):
+    os.makedirs("data", exist_ok=True)
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/yalalapremchand/ai-rag-chatbot/main/data/book.pdf",
+        "data/book.pdf"
+    )
+
 documents = load_pdf("data/book.pdf")
 chunks = split_documents(documents)
 embeddings = get_embeddings()
@@ -112,4 +122,3 @@ if __name__ == "__main__":
         db.create_all()
 
     app.run(host="0.0.0.0", port=7860)
-    
